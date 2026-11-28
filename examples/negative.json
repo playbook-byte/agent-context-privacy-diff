@@ -1,0 +1,8 @@
+{
+  "before": {},
+  "after": {
+    "context": {
+      "api_key": "synthetic-example-only"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "kind": "added",
+      "path": "/context/timezone",
+      "sensitive_key": false
+    }
+  ],
+  "passed": true,
+  "profile": "key-name-diff-v1",
+  "sensitive_changes": 0
+}
