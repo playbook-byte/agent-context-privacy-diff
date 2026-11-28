@@ -1,0 +1,13 @@
+{
+  "before": {
+    "context": {
+      "locale": "en"
+    }
+  },
+  "after": {
+    "context": {
+      "locale": "en",
+      "timezone": "UTC"
+    }
+  }
+}
