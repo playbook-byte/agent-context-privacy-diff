@@ -6,7 +6,7 @@ Review structural context changes before sensitive fields reach a model or tool.
 
 ## What works today
 
-Typed structural diff, six-key sensitivity baseline, value-free report and JSON CLI.
+Versioned privacy review with exact allowlists, configurable sensitivity, declaration provenance and masked dynamic paths. The original key-name profile is retained for compatibility.
 
 This development checkpoint provides a local input-to-report workflow, original fixtures, positive and negative regressions, package installation and CI. Python 3.10+ is required. The runtime uses the Python standard library.
 
@@ -112,7 +112,7 @@ The CI matrix runs Python 3.10 and 3.12, the regression suite, source example an
 
 ## Supported scope and next milestones
 
-Sensitivity is inferred from six explicit key names. Sensitive values under neutral keys require later detectors. Dynamic object keys can themselves contain sensitive content, so this profile should use synthetic keys until path masking is implemented.
+Version 2 masks dynamic keys by default and supports declared sensitivity even under neutral field names. It does not perform content-based PII detection. The unversioned legacy profile still emits raw paths and must use synthetic/public keys; use version 2 for private snapshots.
 
 | Milestone | Declared scope |
 | --- | --- |
@@ -122,7 +122,7 @@ Sensitivity is inferred from six explicit key names. Sensitive values under neut
 | Day 4 | One hundred original payload pairs with labeled exposure changes, benign controls, nested/array/type-change cases and precision/recall reports. |
 | Day 5 | Fresh-clone workflow from before/after snapshots to redacted review report, package release candidate and documented supported profiles. |
 
-The later rows describe planned work. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Day 1 and Day 2 local profiles are implemented; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -138,3 +138,39 @@ The entry source, examples and diagram were newly authored for this project. The
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Day 2 declared privacy review
+
+```bash
+agent-context-privacy-diff --input examples/day2.json
+python -m pip install -r requirements-dev.txt
+python -m ruff format --check .
+python -m ruff check .
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+Use `schema_version: 2`, `before`, `after` and `policy`. The policy supports:
+
+- `sensitive_keys`: additional case-insensitive key names, merged with the six defaults.
+- `rules`: exact JSON-pointer paths with a fixed `secret`, `pii` or `internal` category; optional `recursive: true` includes descendants.
+- `allowlist`: exact approved pointers. Approval of a parent does not approve its descendants.
+- `public_keys`: explicit lowercase field names that may appear in report paths. Omit this to mask every object key.
+
+Reports contain structural changes, categories, declaration-source indices and
+allowlist indices. Added/changed sensitive nodes need exact approval; removals
+are not counted as new exposure. Null, empty containers, booleans/numbers and
+array indices retain their structural meaning.
+
+Private keys become sibling labels such as `key#0`; array positions become
+`index#0`. No raw payload value, configuration path or reversible key hash is
+emitted. Public labels are an explicit disclosure choice. Structure, order and
+array lengths remain visible, so this is not a guarantee of anonymity. A key
+rename can reuse a masked sibling label; use change kind and declaration
+provenance together rather than treating labels as permanent identities.
+
+The original [example](examples/day2.json) approves one declared synthetic
+contact change. [Expected output](examples/day2.expected.json) is recorded from
+the CLI. Removing that allowlist produces a completed failed review (exit 1).
+Invalid declarations, unsupported versions, depth over 64 or more than 20,000
+nodes return validation failure (exit 2). CLI JSON is capped at 2 MiB.
+No detector integration or live model call is claimed.

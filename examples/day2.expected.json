@@ -1,0 +1,28 @@
+{
+  "blocked_changes": 0,
+  "changes": [
+    {
+      "allowlist_index": 0,
+      "blocked": false,
+      "categories": [
+        "pii",
+        "sensitive_key"
+      ],
+      "declarations": [
+        {
+          "source": "key-name-profile"
+        },
+        {
+          "index": 0,
+          "source": "policy.rules"
+        }
+      ],
+      "kind": "added",
+      "path": "/field:context/field:email"
+    }
+  ],
+  "passed": true,
+  "path_mode": "masked-unless-explicitly-public",
+  "payload_values_emitted": false,
+  "profile": "declared-context-review-v2"
+}

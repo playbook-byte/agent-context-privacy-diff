@@ -1,4 +1,5 @@
 """Report structural context changes without returning payload values."""
+
 SENSITIVE_KEYS = {"api_key", "token", "password", "secret", "email", "authorization"}
 
 
@@ -19,7 +20,8 @@ def flatten(value, path=""):
     return result
 
 
-def evaluate(payload):
+def evaluate_legacy(payload):
+    """Evaluate the original key-name-only profile; use v2 for masked paths."""
     if "before" not in payload or "after" not in payload:
         raise ValueError("before and after are required")
     before = flatten(payload["before"])
@@ -34,11 +36,26 @@ def evaluate(payload):
             continue
         else:
             kind = "changed"
-        segments = [part.replace("~1", "/").replace("~0", "~").casefold()
-                    for part in path.split("/")]
+        segments = [
+            part.replace("~1", "/").replace("~0", "~").casefold() for part in path.split("/")
+        ]
         sensitive = bool(SENSITIVE_KEYS.intersection(segments))
         changes.append({"path": path, "kind": kind, "sensitive_key": sensitive})
-    sensitive_changes = sum(change["sensitive_key"] and change["kind"] != "removed"
-                            for change in changes)
-    return {"profile": "key-name-diff-v1", "passed": sensitive_changes == 0,
-            "sensitive_changes": sensitive_changes, "changes": changes}
+    sensitive_changes = sum(
+        change["sensitive_key"] and change["kind"] != "removed" for change in changes
+    )
+    return {
+        "profile": "key-name-diff-v1",
+        "passed": sensitive_changes == 0,
+        "sensitive_changes": sensitive_changes,
+        "changes": changes,
+    }
+
+
+def evaluate(payload: dict) -> dict:
+    """Keep the legacy profile and explicitly dispatch configured v2 reviews."""
+    if "schema_version" in payload:
+        from .review import evaluate_review
+
+        return evaluate_review(payload)
+    return evaluate_legacy(payload)

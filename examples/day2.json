@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "before": {
+    "context": {
+      "locale": "en"
+    }
+  },
+  "after": {
+    "context": {
+      "locale": "en",
+      "email": "synthetic@example.invalid"
+    }
+  },
+  "policy": {
+    "allowlist": [
+      "/context/email"
+    ],
+    "rules": [
+      {
+        "path": "/context/email",
+        "category": "pii"
+      }
+    ],
+    "public_keys": [
+      "context",
+      "email"
+    ]
+  }
+}
