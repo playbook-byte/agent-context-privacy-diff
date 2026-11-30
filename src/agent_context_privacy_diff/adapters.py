@@ -100,7 +100,7 @@ def evaluate_recorded(payload: dict) -> dict:
         profile="recorded-context-review-v1",
         source_profile=profile,
         value_detector=detector,
-        source_provenance="original-synthetic-recordings",
+        source_provenance="caller-supplied-recording",
         extensions_retained=True,
         extension_field_counts={
             "before": len(before["extensions"]),

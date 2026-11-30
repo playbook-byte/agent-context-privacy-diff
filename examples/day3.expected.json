@@ -34,6 +34,6 @@
   "payload_values_emitted": false,
   "profile": "recorded-context-review-v1",
   "source_profile": "openai-responses-request-2026-11-30-v1",
-  "source_provenance": "original-synthetic-recordings",
+  "source_provenance": "caller-supplied-recording",
   "value_detector": "none"
 }
