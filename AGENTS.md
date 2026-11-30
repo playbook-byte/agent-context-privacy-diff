@@ -36,3 +36,7 @@ should explain the supported profile and security invariants in docstrings.
 Version 2 dispatch is explicit; preserve unversioned Day 1 compatibility.
 Input JSON is limited to 2 MiB and malformed/over-deep inputs retain exit code 2.
 Keep live integrations out of offline profiles. Do not publish .planning or local receipts.
+
+## Day 3 adapters
+
+Preserve lossless context/extension partitioning, exact normalized-path approvals and masked reports. The optional presidio extra is pinned, locally selected, model-free and never imported by the default path. Do not broaden compatibility claims beyond recorded profiles.

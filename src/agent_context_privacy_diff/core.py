@@ -54,6 +54,10 @@ def evaluate_legacy(payload):
 
 def evaluate(payload: dict) -> dict:
     """Keep the legacy profile and explicitly dispatch configured v2 reviews."""
+    if "adapter_profile" in payload:
+        from .adapters import evaluate_recorded
+
+        return evaluate_recorded(payload)
     if "schema_version" in payload:
         from .review import evaluate_review
 

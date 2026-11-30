@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "adapter_profile": "recorded-context-v1",
+  "source_profile": "mcp-tools-call-2025-06-18-v1",
+  "before": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "echo",
+      "arguments": {}
+    }
+  },
+  "after": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "echo",
+      "arguments": {
+        "text": "safe synthetic text"
+      }
+    }
+  },
+  "policy": {}
+}

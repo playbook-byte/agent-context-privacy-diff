@@ -174,3 +174,7 @@ the CLI. Removing that allowlist produces a completed failed review (exit 1).
 Invalid declarations, unsupported versions, depth over 64 or more than 20,000
 nodes return validation failure (exit 2). CLI JSON is capped at 2 MiB.
 No detector integration or live model call is claimed.
+
+## Day 3 — recorded context adapters
+
+Run `agent-context-privacy-diff --input examples/day3.json` or `examples/day3-mcp.json`. See [profiles, normalized pointer semantics and optional offline Presidio](docs/adapter-profiles.md). No live model calls or content logging occur.

@@ -5,7 +5,7 @@ from .policy import PrivacyPolicy
 from .redaction import safe_path
 
 
-def evaluate_review(payload: dict) -> dict:
+def evaluate_review(payload: dict, *, detect=None) -> dict:
     """Review newly added/changed sensitive nodes; removals are not exposures."""
     if (
         set(payload) != {"schema_version", "before", "after", "policy"}
@@ -24,6 +24,10 @@ def evaluate_review(payload: dict) -> dict:
             continue
         kind = "added" if old is None else "removed" if new is None else "changed"
         categories, provenance = policy.classify(path)
+        if new is not None and detect is not None and detect(new):
+            if "pii" not in categories:
+                categories.append("pii")
+            provenance.append({"source": "presidio-email-pattern", "index": 0})
         approval = policy.allowed_paths.index(path) if path in policy.allowed_paths else None
         disallowed = bool(categories) and kind != "removed" and approval is None
         blocked += int(disallowed)

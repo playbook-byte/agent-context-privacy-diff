@@ -1,0 +1,33 @@
+{
+  "blocked_changes": 0,
+  "changes": [
+    {
+      "allowlist_index": null,
+      "blocked": false,
+      "categories": [],
+      "declarations": [],
+      "kind": "changed",
+      "path": "/key#0/key#0"
+    },
+    {
+      "allowlist_index": null,
+      "blocked": false,
+      "categories": [],
+      "declarations": [],
+      "kind": "added",
+      "path": "/key#0/key#3/key#0/key#0"
+    }
+  ],
+  "extension_field_counts": {
+    "after": 0,
+    "before": 0
+  },
+  "extensions_retained": true,
+  "passed": true,
+  "path_mode": "masked-unless-explicitly-public",
+  "payload_values_emitted": false,
+  "profile": "recorded-context-review-v1",
+  "source_profile": "mcp-tools-call-2025-06-18-v1",
+  "source_provenance": "original-synthetic-recordings",
+  "value_detector": "none"
+}

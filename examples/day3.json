@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "adapter_profile": "recorded-context-v1",
+  "source_profile": "openai-responses-request-2026-11-30-v1",
+  "before": {
+    "model": "synthetic-model",
+    "input": "hello"
+  },
+  "after": {
+    "model": "synthetic-model",
+    "input": "hello",
+    "metadata": {
+      "email": "synthetic@example.invalid"
+    }
+  },
+  "policy": {
+    "allowlist": [
+      "/context/metadata/email"
+    ]
+  }
+}
