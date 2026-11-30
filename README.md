@@ -112,7 +112,7 @@ The CI matrix runs Python 3.10 and 3.12, the regression suite, source example an
 
 ## Supported scope and next milestones
 
-Version 2 masks dynamic keys by default and supports declared sensitivity even under neutral field names. It does not perform content-based PII detection. The unversioned legacy profile still emits raw paths and must use synthetic/public keys; use version 2 for private snapshots.
+Version 2 masks dynamic keys by default and supports declared sensitivity even under neutral field names. The default review does not perform content-based PII detection; the Day 3 recorded adapter optionally enables the pinned offline Presidio email pattern. The unversioned legacy profile still emits raw paths and must use synthetic/public keys; use version 2 for private snapshots.
 
 | Milestone | Declared scope |
 | --- | --- |
@@ -122,7 +122,7 @@ Version 2 masks dynamic keys by default and supports declared sensitivity even u
 | Day 4 | One hundred original payload pairs with labeled exposure changes, benign controls, nested/array/type-change cases and precision/recall reports. |
 | Day 5 | Fresh-clone workflow from before/after snapshots to redacted review report, package release candidate and documented supported profiles. |
 
-Day 1 and Day 2 local profiles are implemented; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
