@@ -4,6 +4,11 @@ SENSITIVE_KEYS = {"api_key", "token", "password", "secret", "email", "authorizat
 
 
 def flatten(value, path=""):
+    """Flatten legacy context into typed nodes with escaped, unmasked paths.
+
+    This compatibility helper preserves empty containers and scalar JSON types.
+    Use the versioned review for bounded traversal and masked diagnostic paths.
+    """
     # Container markers preserve empty/nonempty parents as the same node type.
     result = {}
     if isinstance(value, dict):
