@@ -69,3 +69,18 @@ class DayFourTests(unittest.TestCase):
         self.p["cases"][0]["input"]["after"] = {"x": float("nan")}
         with self.assertRaises(ValueError):
             evaluate(self.p)
+
+    def test_invalid_observation_does_not_become_true_negative_or_abort_metrics(self):
+        self.p["cases"] = [
+            {
+                "id": "bad-observation",
+                "category": "negative",
+                "expected_status": "pass",
+                "checks": {},
+                "input": {"schema_version": 2},
+            }
+        ]
+        r = evaluate(self.p)
+        self.assertFalse(r["passed"])
+        self.assertEqual(r["exposure_metrics"]["invalid_observations"], 1)
+        self.assertEqual(r["exposure_metrics"]["true_negative"], 0)

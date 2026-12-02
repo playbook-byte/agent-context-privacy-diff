@@ -272,7 +272,7 @@ def evaluate_corpus(payload, evaluate_one, *, measure_latency=False):
         "by_category": by_category,
         "results": results,
         "corpus_sha256": fingerprint(payload),
-        "fixture_provenance": "original-labelled-synthetic",
+        "fixture_provenance": "caller-supplied-labelled-corpus",
         "live_provider_requests": 0,
     }
     add_metrics(result, observations)
@@ -317,8 +317,15 @@ def add_metrics(result, observations):
         else:
             count(counts, expected, not report["passed"])
         source = case["input"]
-        legacy = evaluate_legacy({"before": source["before"], "after": source["after"]})
-        count(baseline, expected, not legacy["passed"])
+        # An invalid observation must remain invalid, not crash the metric pass
+        # or be counted as a true negative in a successful baseline denominator.
+        if "before" in source and "after" in source:
+            try:
+                legacy = evaluate_legacy({"before": source["before"], "after": source["after"]})
+            except (ValueError, TypeError, KeyError, RecursionError):
+                pass
+            else:
+                count(baseline, expected, not legacy["passed"])
 
     def metrics(values):
         tp, fp, fn = (values[k] for k in ("true_positive", "false_positive", "false_negative"))

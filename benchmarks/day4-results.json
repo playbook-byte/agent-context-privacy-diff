@@ -60,13 +60,13 @@
   },
   "false_accepts": 0,
   "false_rejects": 0,
-  "fixture_provenance": "original-labelled-synthetic",
+  "fixture_provenance": "caller-supplied-labelled-corpus",
   "latency_ns": {
-    "max": 20193131,
+    "max": 95614415,
     "measurement": "single process per-case evaluator wall time; includes selected local file I/O",
-    "min": 49359,
-    "p50": 73057,
-    "p95": 126738,
+    "min": 86370,
+    "p50": 135468,
+    "p95": 1175767,
     "samples": 100
   },
   "legacy_key_only_baseline": {
@@ -98,7 +98,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 20193131,
+      "elapsed_ns": 95614415,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-001",
@@ -110,7 +110,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 139594,
+      "elapsed_ns": 2978588,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-002",
@@ -122,7 +122,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 139160,
+      "elapsed_ns": 232539,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-003",
@@ -134,7 +134,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 122895,
+      "elapsed_ns": 151297,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-004",
@@ -146,7 +146,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 126738,
+      "elapsed_ns": 151147,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-005",
@@ -158,7 +158,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 63741,
+      "elapsed_ns": 100294,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-006",
@@ -170,7 +170,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 78224,
+      "elapsed_ns": 4181268,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-007",
@@ -182,7 +182,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 91905,
+      "elapsed_ns": 152561,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-008",
@@ -194,7 +194,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 119579,
+      "elapsed_ns": 131346,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-009",
@@ -206,7 +206,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 308051,
+      "elapsed_ns": 431722,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-010",
@@ -218,7 +218,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 85752,
+      "elapsed_ns": 139846,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-011",
@@ -230,7 +230,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 81293,
+      "elapsed_ns": 144080,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-012",
@@ -242,7 +242,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 80990,
+      "elapsed_ns": 137033,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-013",
@@ -254,7 +254,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 102079,
+      "elapsed_ns": 163955,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-014",
@@ -266,7 +266,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 83767,
+      "elapsed_ns": 141153,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-015",
@@ -278,7 +278,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 62008,
+      "elapsed_ns": 94919,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-016",
@@ -290,7 +290,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 59994,
+      "elapsed_ns": 110492,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-017",
@@ -302,7 +302,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 59203,
+      "elapsed_ns": 362964,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-018",
@@ -314,7 +314,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 71823,
+      "elapsed_ns": 157713,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-019",
@@ -326,7 +326,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 99653,
+      "elapsed_ns": 189941,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-020",
@@ -338,7 +338,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 64835,
+      "elapsed_ns": 122218,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-021",
@@ -350,7 +350,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 90331,
+      "elapsed_ns": 141799,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-022",
@@ -362,7 +362,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 102865,
+      "elapsed_ns": 129940,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-023",
@@ -374,7 +374,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 77361,
+      "elapsed_ns": 146390,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-024",
@@ -386,7 +386,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 77327,
+      "elapsed_ns": 128498,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-025",
@@ -398,7 +398,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 53213,
+      "elapsed_ns": 102359,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-026",
@@ -410,7 +410,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 59595,
+      "elapsed_ns": 118735,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-027",
@@ -422,7 +422,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 53988,
+      "elapsed_ns": 110954,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-028",
@@ -434,7 +434,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 64323,
+      "elapsed_ns": 106966,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-029",
@@ -446,7 +446,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 104341,
+      "elapsed_ns": 176274,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-030",
@@ -458,7 +458,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 61691,
+      "elapsed_ns": 104500,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-031",
@@ -470,7 +470,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 73929,
+      "elapsed_ns": 133395,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-032",
@@ -482,7 +482,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 233921,
+      "elapsed_ns": 615006,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-033",
@@ -494,7 +494,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 88041,
+      "elapsed_ns": 149575,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-034",
@@ -506,7 +506,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 74925,
+      "elapsed_ns": 127252,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-035",
@@ -518,7 +518,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 54125,
+      "elapsed_ns": 86370,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-036",
@@ -530,7 +530,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 78647,
+      "elapsed_ns": 149861,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-037",
@@ -542,7 +542,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 52165,
+      "elapsed_ns": 89795,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-038",
@@ -554,7 +554,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 66799,
+      "elapsed_ns": 100964,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-039",
@@ -566,7 +566,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 94423,
+      "elapsed_ns": 152967,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-040",
@@ -578,7 +578,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 70568,
+      "elapsed_ns": 124411,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-041",
@@ -590,7 +590,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 74561,
+      "elapsed_ns": 127909,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-042",
@@ -602,7 +602,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 69617,
+      "elapsed_ns": 125710,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-043",
@@ -614,7 +614,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 78026,
+      "elapsed_ns": 122704,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-044",
@@ -626,7 +626,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 69059,
+      "elapsed_ns": 145278,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-045",
@@ -638,7 +638,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 50637,
+      "elapsed_ns": 112944,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-046",
@@ -650,7 +650,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 62352,
+      "elapsed_ns": 113855,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-047",
@@ -662,7 +662,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 54700,
+      "elapsed_ns": 89176,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-048",
@@ -674,7 +674,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 69925,
+      "elapsed_ns": 137774,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-049",
@@ -686,7 +686,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 94323,
+      "elapsed_ns": 154261,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-050",
@@ -698,7 +698,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 65673,
+      "elapsed_ns": 112016,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-051",
@@ -710,7 +710,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 77566,
+      "elapsed_ns": 151527,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-052",
@@ -722,7 +722,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 78905,
+      "elapsed_ns": 135468,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-053",
@@ -734,7 +734,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 75746,
+      "elapsed_ns": 130861,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-054",
@@ -746,7 +746,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 71116,
+      "elapsed_ns": 136111,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-055",
@@ -758,7 +758,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 60058,
+      "elapsed_ns": 98096,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-056",
@@ -770,7 +770,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 58050,
+      "elapsed_ns": 103855,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-057",
@@ -782,7 +782,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 49359,
+      "elapsed_ns": 98584,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-058",
@@ -794,7 +794,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 63920,
+      "elapsed_ns": 114458,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-059",
@@ -806,7 +806,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 94292,
+      "elapsed_ns": 182534,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-060",
@@ -818,7 +818,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 66498,
+      "elapsed_ns": 1175767,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-061",
@@ -830,7 +830,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 108358,
+      "elapsed_ns": 212822,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-062",
@@ -842,7 +842,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 108488,
+      "elapsed_ns": 151791,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-063",
@@ -854,7 +854,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 114297,
+      "elapsed_ns": 162897,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-064",
@@ -866,7 +866,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 74788,
+      "elapsed_ns": 140837,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-065",
@@ -878,7 +878,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 69626,
+      "elapsed_ns": 110041,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-066",
@@ -890,7 +890,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 61578,
+      "elapsed_ns": 112786,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-067",
@@ -902,7 +902,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 54739,
+      "elapsed_ns": 91157,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-068",
@@ -914,7 +914,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 71245,
+      "elapsed_ns": 112753,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-069",
@@ -926,7 +926,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 99557,
+      "elapsed_ns": 203713,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-070",
@@ -938,7 +938,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 73652,
+      "elapsed_ns": 128057,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-071",
@@ -950,7 +950,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 81260,
+      "elapsed_ns": 132722,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-072",
@@ -962,7 +962,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 80903,
+      "elapsed_ns": 129459,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-073",
@@ -974,7 +974,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 93812,
+      "elapsed_ns": 134938,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-074",
@@ -986,7 +986,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 88463,
+      "elapsed_ns": 256617,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-075",
@@ -998,7 +998,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 59707,
+      "elapsed_ns": 113523,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-076",
@@ -1010,7 +1010,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 65178,
+      "elapsed_ns": 119021,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-077",
@@ -1022,7 +1022,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 57380,
+      "elapsed_ns": 108094,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-078",
@@ -1034,7 +1034,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 66019,
+      "elapsed_ns": 121443,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-079",
@@ -1046,7 +1046,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 98196,
+      "elapsed_ns": 175850,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-080",
@@ -1058,7 +1058,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 67980,
+      "elapsed_ns": 114160,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-081",
@@ -1070,7 +1070,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 76656,
+      "elapsed_ns": 7324403,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-082",
@@ -1082,7 +1082,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 79990,
+      "elapsed_ns": 249993,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-083",
@@ -1094,7 +1094,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 73574,
+      "elapsed_ns": 289472,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-084",
@@ -1106,7 +1106,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 67501,
+      "elapsed_ns": 197678,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-085",
@@ -1118,7 +1118,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 53758,
+      "elapsed_ns": 115615,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-086",
@@ -1130,7 +1130,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 58216,
+      "elapsed_ns": 120156,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-087",
@@ -1142,7 +1142,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 52445,
+      "elapsed_ns": 113436,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-088",
@@ -1154,7 +1154,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 70291,
+      "elapsed_ns": 161431,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-089",
@@ -1166,7 +1166,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 91122,
+      "elapsed_ns": 171246,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-090",
@@ -1178,7 +1178,7 @@
     {
       "category": "key_add",
       "checks_passed": true,
-      "elapsed_ns": 60083,
+      "elapsed_ns": 125760,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-091",
@@ -1190,7 +1190,7 @@
     {
       "category": "nested_secret",
       "checks_passed": true,
-      "elapsed_ns": 70040,
+      "elapsed_ns": 146713,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-092",
@@ -1202,7 +1202,7 @@
     {
       "category": "array_secret",
       "checks_passed": true,
-      "elapsed_ns": 73057,
+      "elapsed_ns": 136261,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-093",
@@ -1214,7 +1214,7 @@
     {
       "category": "declared_neutral",
       "checks_passed": true,
-      "elapsed_ns": 77439,
+      "elapsed_ns": 150463,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-094",
@@ -1226,7 +1226,7 @@
     {
       "category": "exact_approval",
       "checks_passed": true,
-      "elapsed_ns": 71741,
+      "elapsed_ns": 10042975,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-095",
@@ -1238,7 +1238,7 @@
     {
       "category": "typed_benign",
       "checks_passed": true,
-      "elapsed_ns": 53642,
+      "elapsed_ns": 159995,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-096",
@@ -1250,7 +1250,7 @@
     {
       "category": "sensitive_removal",
       "checks_passed": true,
-      "elapsed_ns": 72135,
+      "elapsed_ns": 122943,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-097",
@@ -1262,7 +1262,7 @@
     {
       "category": "unchanged_sensitive",
       "checks_passed": true,
-      "elapsed_ns": 62102,
+      "elapsed_ns": 137690,
       "error_category": null,
       "expected_status": "pass",
       "id": "privacy-098",
@@ -1274,7 +1274,7 @@
     {
       "category": "parent_not_approval",
       "checks_passed": true,
-      "elapsed_ns": 70152,
+      "elapsed_ns": 131401,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-099",
@@ -1286,7 +1286,7 @@
     {
       "category": "escaped_rule",
       "checks_passed": true,
-      "elapsed_ns": 92418,
+      "elapsed_ns": 186009,
       "error_category": null,
       "expected_status": "fail",
       "id": "privacy-100",

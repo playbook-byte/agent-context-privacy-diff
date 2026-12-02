@@ -60,7 +60,7 @@
   },
   "false_accepts": 0,
   "false_rejects": 0,
-  "fixture_provenance": "original-labelled-synthetic",
+  "fixture_provenance": "caller-supplied-labelled-corpus",
   "legacy_key_only_baseline": {
     "f1": 0.7272727272727273,
     "false_negative": 20,
