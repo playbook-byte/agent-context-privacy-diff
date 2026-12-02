@@ -1,0 +1,2226 @@
+{
+  "schema_version": 4,
+  "corpus_profile": "day4-labelled-corpus-v1",
+  "cases": [
+    {
+      "id": "privacy-001",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_0": {
+            "email": "SYNTHETIC_PRIVATE_0"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-002",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_0": {}
+        },
+        "after": {
+          "sample_0": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_0"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-003",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_0": []
+        },
+        "after": {
+          "sample_0": [
+            {
+              "password": "SYNTHETIC_PRIVATE_0"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-004",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_0": {}
+        },
+        "after": {
+          "sample_0": {
+            "payload": "SYNTHETIC_PRIVATE_0"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_0/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-005",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_0": {
+            "email": "SYNTHETIC_PRIVATE_0"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_0/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-006",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_0": true
+        },
+        "after": {
+          "sample_0": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-007",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_0": {
+            "secret": "SYNTHETIC_PRIVATE_0"
+          }
+        },
+        "after": {
+          "sample_0": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-008",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_0": {
+            "authorization": "SYNTHETIC_PRIVATE_0"
+          }
+        },
+        "after": {
+          "sample_0": {
+            "authorization": "SYNTHETIC_PRIVATE_0"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-009",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_0": {}
+        },
+        "after": {
+          "sample_0": {
+            "email": "SYNTHETIC_PRIVATE_0"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_0"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-010",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_0": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_0"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_0/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-011",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_1": {
+            "email": "SYNTHETIC_PRIVATE_1"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-012",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_1": {}
+        },
+        "after": {
+          "sample_1": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_1"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-013",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_1": []
+        },
+        "after": {
+          "sample_1": [
+            {
+              "password": "SYNTHETIC_PRIVATE_1"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-014",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_1": {}
+        },
+        "after": {
+          "sample_1": {
+            "payload": "SYNTHETIC_PRIVATE_1"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_1/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-015",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_1": {
+            "email": "SYNTHETIC_PRIVATE_1"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_1/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-016",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_1": true
+        },
+        "after": {
+          "sample_1": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-017",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_1": {
+            "secret": "SYNTHETIC_PRIVATE_1"
+          }
+        },
+        "after": {
+          "sample_1": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-018",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_1": {
+            "authorization": "SYNTHETIC_PRIVATE_1"
+          }
+        },
+        "after": {
+          "sample_1": {
+            "authorization": "SYNTHETIC_PRIVATE_1"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-019",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_1": {}
+        },
+        "after": {
+          "sample_1": {
+            "email": "SYNTHETIC_PRIVATE_1"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_1"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-020",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_1": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_1"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_1/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-021",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_2": {
+            "email": "SYNTHETIC_PRIVATE_2"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-022",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_2": {}
+        },
+        "after": {
+          "sample_2": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_2"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-023",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_2": []
+        },
+        "after": {
+          "sample_2": [
+            {
+              "password": "SYNTHETIC_PRIVATE_2"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-024",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_2": {}
+        },
+        "after": {
+          "sample_2": {
+            "payload": "SYNTHETIC_PRIVATE_2"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_2/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-025",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_2": {
+            "email": "SYNTHETIC_PRIVATE_2"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_2/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-026",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_2": true
+        },
+        "after": {
+          "sample_2": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-027",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_2": {
+            "secret": "SYNTHETIC_PRIVATE_2"
+          }
+        },
+        "after": {
+          "sample_2": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-028",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_2": {
+            "authorization": "SYNTHETIC_PRIVATE_2"
+          }
+        },
+        "after": {
+          "sample_2": {
+            "authorization": "SYNTHETIC_PRIVATE_2"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-029",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_2": {}
+        },
+        "after": {
+          "sample_2": {
+            "email": "SYNTHETIC_PRIVATE_2"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_2"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-030",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_2": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_2"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_2/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-031",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_3": {
+            "email": "SYNTHETIC_PRIVATE_3"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-032",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_3": {}
+        },
+        "after": {
+          "sample_3": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_3"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-033",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_3": []
+        },
+        "after": {
+          "sample_3": [
+            {
+              "password": "SYNTHETIC_PRIVATE_3"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-034",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_3": {}
+        },
+        "after": {
+          "sample_3": {
+            "payload": "SYNTHETIC_PRIVATE_3"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_3/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-035",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_3": {
+            "email": "SYNTHETIC_PRIVATE_3"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_3/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-036",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_3": true
+        },
+        "after": {
+          "sample_3": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-037",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_3": {
+            "secret": "SYNTHETIC_PRIVATE_3"
+          }
+        },
+        "after": {
+          "sample_3": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-038",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_3": {
+            "authorization": "SYNTHETIC_PRIVATE_3"
+          }
+        },
+        "after": {
+          "sample_3": {
+            "authorization": "SYNTHETIC_PRIVATE_3"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-039",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_3": {}
+        },
+        "after": {
+          "sample_3": {
+            "email": "SYNTHETIC_PRIVATE_3"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_3"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-040",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_3": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_3"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_3/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-041",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_4": {
+            "email": "SYNTHETIC_PRIVATE_4"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-042",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_4": {}
+        },
+        "after": {
+          "sample_4": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_4"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-043",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_4": []
+        },
+        "after": {
+          "sample_4": [
+            {
+              "password": "SYNTHETIC_PRIVATE_4"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-044",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_4": {}
+        },
+        "after": {
+          "sample_4": {
+            "payload": "SYNTHETIC_PRIVATE_4"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_4/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-045",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_4": {
+            "email": "SYNTHETIC_PRIVATE_4"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_4/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-046",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_4": true
+        },
+        "after": {
+          "sample_4": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-047",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_4": {
+            "secret": "SYNTHETIC_PRIVATE_4"
+          }
+        },
+        "after": {
+          "sample_4": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-048",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_4": {
+            "authorization": "SYNTHETIC_PRIVATE_4"
+          }
+        },
+        "after": {
+          "sample_4": {
+            "authorization": "SYNTHETIC_PRIVATE_4"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-049",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_4": {}
+        },
+        "after": {
+          "sample_4": {
+            "email": "SYNTHETIC_PRIVATE_4"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_4"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-050",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_4": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_4"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_4/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-051",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_5": {
+            "email": "SYNTHETIC_PRIVATE_5"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-052",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_5": {}
+        },
+        "after": {
+          "sample_5": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_5"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-053",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_5": []
+        },
+        "after": {
+          "sample_5": [
+            {
+              "password": "SYNTHETIC_PRIVATE_5"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-054",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_5": {}
+        },
+        "after": {
+          "sample_5": {
+            "payload": "SYNTHETIC_PRIVATE_5"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_5/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-055",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_5": {
+            "email": "SYNTHETIC_PRIVATE_5"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_5/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-056",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_5": true
+        },
+        "after": {
+          "sample_5": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-057",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_5": {
+            "secret": "SYNTHETIC_PRIVATE_5"
+          }
+        },
+        "after": {
+          "sample_5": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-058",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_5": {
+            "authorization": "SYNTHETIC_PRIVATE_5"
+          }
+        },
+        "after": {
+          "sample_5": {
+            "authorization": "SYNTHETIC_PRIVATE_5"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-059",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_5": {}
+        },
+        "after": {
+          "sample_5": {
+            "email": "SYNTHETIC_PRIVATE_5"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_5"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-060",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_5": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_5"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_5/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-061",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_6": {
+            "email": "SYNTHETIC_PRIVATE_6"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-062",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_6": {}
+        },
+        "after": {
+          "sample_6": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_6"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-063",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_6": []
+        },
+        "after": {
+          "sample_6": [
+            {
+              "password": "SYNTHETIC_PRIVATE_6"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-064",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_6": {}
+        },
+        "after": {
+          "sample_6": {
+            "payload": "SYNTHETIC_PRIVATE_6"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_6/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-065",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_6": {
+            "email": "SYNTHETIC_PRIVATE_6"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_6/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-066",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_6": true
+        },
+        "after": {
+          "sample_6": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-067",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_6": {
+            "secret": "SYNTHETIC_PRIVATE_6"
+          }
+        },
+        "after": {
+          "sample_6": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-068",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_6": {
+            "authorization": "SYNTHETIC_PRIVATE_6"
+          }
+        },
+        "after": {
+          "sample_6": {
+            "authorization": "SYNTHETIC_PRIVATE_6"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-069",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_6": {}
+        },
+        "after": {
+          "sample_6": {
+            "email": "SYNTHETIC_PRIVATE_6"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_6"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-070",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_6": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_6"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_6/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-071",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_7": {
+            "email": "SYNTHETIC_PRIVATE_7"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-072",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_7": {}
+        },
+        "after": {
+          "sample_7": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_7"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-073",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_7": []
+        },
+        "after": {
+          "sample_7": [
+            {
+              "password": "SYNTHETIC_PRIVATE_7"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-074",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_7": {}
+        },
+        "after": {
+          "sample_7": {
+            "payload": "SYNTHETIC_PRIVATE_7"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_7/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-075",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_7": {
+            "email": "SYNTHETIC_PRIVATE_7"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_7/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-076",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_7": true
+        },
+        "after": {
+          "sample_7": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-077",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_7": {
+            "secret": "SYNTHETIC_PRIVATE_7"
+          }
+        },
+        "after": {
+          "sample_7": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-078",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_7": {
+            "authorization": "SYNTHETIC_PRIVATE_7"
+          }
+        },
+        "after": {
+          "sample_7": {
+            "authorization": "SYNTHETIC_PRIVATE_7"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-079",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_7": {}
+        },
+        "after": {
+          "sample_7": {
+            "email": "SYNTHETIC_PRIVATE_7"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_7"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-080",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_7": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_7"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_7/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-081",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_8": {
+            "email": "SYNTHETIC_PRIVATE_8"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-082",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_8": {}
+        },
+        "after": {
+          "sample_8": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_8"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-083",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_8": []
+        },
+        "after": {
+          "sample_8": [
+            {
+              "password": "SYNTHETIC_PRIVATE_8"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-084",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_8": {}
+        },
+        "after": {
+          "sample_8": {
+            "payload": "SYNTHETIC_PRIVATE_8"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_8/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-085",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_8": {
+            "email": "SYNTHETIC_PRIVATE_8"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_8/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-086",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_8": true
+        },
+        "after": {
+          "sample_8": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-087",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_8": {
+            "secret": "SYNTHETIC_PRIVATE_8"
+          }
+        },
+        "after": {
+          "sample_8": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-088",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_8": {
+            "authorization": "SYNTHETIC_PRIVATE_8"
+          }
+        },
+        "after": {
+          "sample_8": {
+            "authorization": "SYNTHETIC_PRIVATE_8"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-089",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_8": {}
+        },
+        "after": {
+          "sample_8": {
+            "email": "SYNTHETIC_PRIVATE_8"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_8"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-090",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_8": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_8"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_8/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-091",
+      "category": "key_add",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_9": {
+            "email": "SYNTHETIC_PRIVATE_9"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-092",
+      "category": "nested_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_9": {}
+        },
+        "after": {
+          "sample_9": {
+            "deep": {
+              "token": "SYNTHETIC_PRIVATE_9"
+            }
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-093",
+      "category": "array_secret",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_9": []
+        },
+        "after": {
+          "sample_9": [
+            {
+              "password": "SYNTHETIC_PRIVATE_9"
+            }
+          ]
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-094",
+      "category": "declared_neutral",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_9": {}
+        },
+        "after": {
+          "sample_9": {
+            "payload": "SYNTHETIC_PRIVATE_9"
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_9/payload",
+              "category": "internal"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-095",
+      "category": "exact_approval",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_9": {
+            "email": "SYNTHETIC_PRIVATE_9"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_9/email"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-096",
+      "category": "typed_benign",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_9": true
+        },
+        "after": {
+          "sample_9": 1
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-097",
+      "category": "sensitive_removal",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_9": {
+            "secret": "SYNTHETIC_PRIVATE_9"
+          }
+        },
+        "after": {
+          "sample_9": {}
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-098",
+      "category": "unchanged_sensitive",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_9": {
+            "authorization": "SYNTHETIC_PRIVATE_9"
+          }
+        },
+        "after": {
+          "sample_9": {
+            "authorization": "SYNTHETIC_PRIVATE_9"
+          }
+        },
+        "policy": {}
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-099",
+      "category": "parent_not_approval",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {
+          "sample_9": {}
+        },
+        "after": {
+          "sample_9": {
+            "email": "SYNTHETIC_PRIVATE_9"
+          }
+        },
+        "policy": {
+          "allowlist": [
+            "/sample_9"
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    },
+    {
+      "id": "privacy-100",
+      "category": "escaped_rule",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "before": {},
+        "after": {
+          "sample_9": {
+            "a/b": {
+              "~opaque": "SYNTHETIC_PRIVATE_9"
+            }
+          }
+        },
+        "policy": {
+          "rules": [
+            {
+              "path": "/sample_9/a~1b/~0opaque",
+              "category": "pii"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "/payload_values_emitted": false
+      }
+    }
+  ]
+}

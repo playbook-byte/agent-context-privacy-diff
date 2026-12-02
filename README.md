@@ -122,7 +122,7 @@ Version 2 masks dynamic keys by default and supports declared sensitivity even u
 | Day 4 | One hundred original payload pairs with labeled exposure changes, benign controls, nested/array/type-change cases and precision/recall reports. |
 | Day 5 | Fresh-clone workflow from before/after snapshots to redacted review report, package release candidate and documented supported profiles. |
 
-Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–4 are implemented within the pinned profiles documented below. Day 5 release work remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -178,3 +178,9 @@ No detector integration or live model call is claimed.
 ## Day 3 — recorded context adapters
 
 Run `agent-context-privacy-diff --input examples/day3.json` or `examples/day3-mcp.json`. See [profiles, normalized pointer semantics and optional offline Presidio](docs/adapter-profiles.md). No live model calls or content logging occur.
+
+## Day 4 — labelled corpus and measured results
+
+Run `agent-context-privacy-diff --input examples/day4.json` for the deterministic corpus report. 100 labelled suite cases matched their status and report checks in the observed run. Read [method, baseline, denominators and limitations](docs/day4-benchmarks.md), [sanitized corpus](examples/day4.json), [deterministic expected report](examples/day4.expected.json) and [measured local results](benchmarks/day4-results.json).
+
+`PYTHONPATH=src python tools/run_benchmark.py --timing` reproduces descriptive per-case latency. A corpus pass includes correctly rejected negative/invalid cases; it does not mean every underlying operation succeeded. Inputs are original synthetic fixtures. No live-provider probes or production-performance claims are included.

@@ -40,3 +40,7 @@ Keep live integrations out of offline profiles. Do not publish .planning or loca
 ## Day 3 adapters
 
 Preserve lossless context/extension partitioning, exact normalized-path approvals and masked reports. The optional presidio extra is pinned, locally selected, model-free and never imported by the default path. Do not broaden compatibility claims beyond recorded profiles.
+
+## Day 4 corpus integrity
+
+Keep fixture labels independent of evaluator output. A benchmark pass means all labelled statuses and report checks matched; expected negative/invalid cases are not successful domain evaluations. Preserve exact denominators, input hashes, baseline limitations and descriptive timing. Never tune labels to conceal a failed case or publish real private inputs. No live requests are authorized by an offline benchmark.
