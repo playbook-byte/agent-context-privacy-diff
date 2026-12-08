@@ -37,21 +37,41 @@ def unique_object(pairs):
 def main():
     """Validate input, evaluate offline, and publish a report atomically."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--input", type=Path)
+    source.add_argument("--before", type=Path)
+    parser.add_argument("--after", type=Path)
+    parser.add_argument("--policy", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
-        if args.output and args.input.resolve() == args.output.resolve():
+        if args.input and (args.after or args.policy):
+            raise ValueError("snapshot options require --before")
+        if args.before and (args.after is None or args.policy is None):
+            raise ValueError("all snapshot sources are required")
+        sources = [args.input] if args.input else [args.before, args.after, args.policy]
+        if args.output and any(path.resolve() == args.output.resolve() for path in sources):
             raise ValueError("input and output paths must differ")
-        with args.input.open("rb") as source:
-            raw = source.read(2 * 1024 * 1024 + 1)
-        if len(raw) > 2 * 1024 * 1024:
-            raise ValueError("input exceeds the supported size limit")
-        payload = json.loads(
-            raw.decode("utf-8"),
-            parse_constant=reject_constant,
-            parse_float=finite_float,
-            object_pairs_hook=unique_object,
+        values = []
+        remaining = 2 * 1024 * 1024
+        for path in sources:
+            with path.open("rb") as source:
+                raw = source.read(remaining + 1)
+            remaining -= len(raw)
+            if remaining < 0:
+                raise ValueError("combined input exceeds the supported size limit")
+            values.append(
+                json.loads(
+                    raw.decode("utf-8"),
+                    parse_constant=reject_constant,
+                    parse_float=finite_float,
+                    object_pairs_hook=unique_object,
+                )
+            )
+        payload = (
+            values[0]
+            if args.input
+            else {"schema_version": 2, "before": values[0], "after": values[1], "policy": values[2]}
         )
         if not isinstance(payload, dict):
             raise ValueError("the input root must be an object")

@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "before": {
+    "context": {
+      "counter": 0
+    }
+  },
+  "after": {
+    "context": {
+      "counter": 1,
+      "token": "SYNTHETIC_DAY5_SECRET"
+    }
+  },
+  "policy": {
+    "allowlist": []
+  }
+}

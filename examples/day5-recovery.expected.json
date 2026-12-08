@@ -1,0 +1,31 @@
+{
+  "blocked_changes": 0,
+  "changes": [
+    {
+      "allowlist_index": null,
+      "blocked": false,
+      "categories": [],
+      "declarations": [],
+      "kind": "changed",
+      "path": "/key#0/key#0"
+    },
+    {
+      "allowlist_index": 0,
+      "blocked": false,
+      "categories": [
+        "sensitive_key"
+      ],
+      "declarations": [
+        {
+          "source": "key-name-profile"
+        }
+      ],
+      "kind": "added",
+      "path": "/key#0/key#1"
+    }
+  ],
+  "passed": true,
+  "path_mode": "masked-unless-explicitly-public",
+  "payload_values_emitted": false,
+  "profile": "declared-context-review-v2"
+}
