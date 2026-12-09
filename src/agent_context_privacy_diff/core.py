@@ -59,6 +59,10 @@ def evaluate_legacy(payload):
 
 def evaluate(payload: dict) -> dict:
     """Keep the legacy profile and explicitly dispatch configured v2 reviews."""
+    if "review_profile" in payload:
+        from .transition import evaluate_transition
+
+        return evaluate_transition(payload)
     if "corpus_profile" in payload:
         from .corpus import evaluate_corpus
 

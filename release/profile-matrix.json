@@ -1,5 +1,5 @@
 {
-  "release_version": "0.5.0rc1",
+  "release_version": "0.5.0rc2",
   "package": "agent_context_privacy_diff",
   "console_script": "agent-context-privacy-diff",
   "python": {
@@ -29,6 +29,11 @@
     {
       "selector": "day4-labelled-corpus-v1",
       "schema_version": 4
+    },
+    {
+      "selector": "privacy-policy-transition-v1",
+      "scope": "Privacy policy transition review with masked paths",
+      "details": "docs/day6-maintenance.md"
     }
   ],
   "limits": "Masking protects diagnostic paths/values within the selected profile; it is not general anonymization or a complete PII/semantic leakage detector. Legacy output emits raw paths. The optional Presidio 2.2.360 pattern is email-only, explicitly selected and model-free.",
@@ -37,5 +42,11 @@
     "status": "not-run",
     "required": "selected credentials and an explicit budget"
   },
-  "signature_verification": "not-applicable"
+  "signature_verification": "not-applicable",
+  "day6_maintenance": {
+    "selector": "privacy-policy-transition-v1",
+    "scope": "Privacy policy transition review with masked paths",
+    "contract": "docs/day6-maintenance.md",
+    "live_acceptance": "not-run"
+  }
 }

@@ -1,0 +1,33 @@
+{
+  "blocked_changes": 0,
+  "changes": [
+    {
+      "approved_after": false,
+      "approved_before": false,
+      "categories_added": [
+        "internal"
+      ],
+      "categories_removed": [],
+      "path": "/key#0",
+      "reasons": [],
+      "requires_review": false
+    },
+    {
+      "approved_after": false,
+      "approved_before": false,
+      "categories_added": [
+        "internal"
+      ],
+      "categories_removed": [],
+      "path": "/key#0/key#0",
+      "reasons": [],
+      "requires_review": false
+    }
+  ],
+  "nodes_reviewed": 3,
+  "passed": true,
+  "path_mode": "always-masked",
+  "payload_values_emitted": false,
+  "profile": "privacy-policy-transition-v1",
+  "scope": "supplied-context-paths-only"
+}

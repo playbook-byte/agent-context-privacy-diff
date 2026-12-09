@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "review_profile": "privacy-policy-transition-v1",
+  "context": {
+    "customer": {
+      "note": "synthetic"
+    }
+  },
+  "policy_before": {
+    "rules": [
+      {
+        "path": "/customer",
+        "category": "internal",
+        "recursive": true
+      }
+    ]
+  },
+  "policy_after": {}
+}
